@@ -1,0 +1,881 @@
+﻿/* Repo Explainer uses a more generous type scale than the compact overview pages. */
+main.repo-explainer-page {
+  --explainer-ink: #202b23;
+  --explainer-muted: #526154;
+  --explainer-soft: #768174;
+  --explainer-line: #dfe6dd;
+  --explainer-green: #315d3e;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 40px;
+  padding-top: 54px;
+  color: var(--explainer-ink);
+}
+
+.repo-explainer-page .explainer-main { min-width: 0; }
+.repo-explainer-page .page-title-line { margin-top: 17px; }
+.repo-explainer-page .page-title-line h1 { font-size: clamp(42px, 5vw, 58px); line-height: 1.12; letter-spacing: -2.6px; }
+.repo-explainer-page .page-intro {
+  max-width: 680px;
+  margin: 14px 0 26px;
+  color: var(--explainer-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.repo-explainer-page .repo-url-form {
+  padding: 23px;
+  background: linear-gradient(135deg, #f0f5ee, #fafbf8);
+  border: 1px solid #d9e4d7;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(28, 48, 30, .06);
+}
+.repo-explainer-page .repo-url-form > label {
+  margin-bottom: 12px;
+  color: #405b43;
+  font: 600 12px/1.4 'Google Sans', sans-serif;
+  letter-spacing: .04em;
+}
+.repo-explainer-page .repo-url-input-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 62px;
+  gap: 13px;
+  padding: 5px 6px 5px 16px;
+  background: #fff;
+  border: 1px solid #cfd9cd;
+  border-radius: 11px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.repo-explainer-page .repo-url-input-wrap > svg { color: #526f55; }
+.repo-explainer-page .repo-url-input-wrap input {
+  height: 50px;
+  color: var(--explainer-ink);
+  font-size: 16px;
+}
+.repo-explainer-page .repo-url-input-wrap input::placeholder { color: #798579; opacity: 1; }
+.repo-explainer-page .repo-url-input-wrap button {
+  min-height: 48px;
+  align-self: center;
+  margin: 0 0 0 auto;
+  padding: 0 18px;
+  background: #315d3e;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background .18s, transform .18s;
+}
+.repo-explainer-page .repo-url-input-wrap button:hover { background: #244b31; }
+.repo-explainer-page .repo-url-input-wrap button:active { transform: translateY(1px); }
+.repo-explainer-page .repo-form-hint-row { align-items: center; gap: 10px 18px; margin-top: 14px; }
+.repo-explainer-page .repo-form-hint-row .repo-form-hint {
+  margin-top: 10px;
+  color: #596a59;
+  font-size: 12px;
+}
+.repo-explainer-page .sample-repo-button {
+  margin-top: 0;
+  color: #315d3e;
+  font-size: 12px;
+  font-weight: 600;
+}
+.repo-explainer-page .repo-url-input-wrap button:focus-visible,
+.repo-explainer-page .sample-repo-button:focus-visible {
+  outline: 3px solid #6f9b72;
+  outline-offset: 3px;
+}
+.repo-explainer-page :is(button, a, input):focus-visible {
+  outline: 3px solid #57815d;
+  outline-offset: 3px;
+}
+
+.repo-explainer-page .explainer-loading,
+.repo-explainer-page .explainer-error {
+  gap: 12px;
+  padding: 16px;
+  border-radius: 10px;
+}
+.repo-explainer-page .explainer-loading b,
+.repo-explainer-page .explainer-error b { font-size: 14px; }
+.repo-explainer-page .explainer-loading span,
+.repo-explainer-page .explainer-error p { font-size: 13px; line-height: 1.55; }
+.repo-explainer-page .explainer-error button { font-size: 12px; }
+
+.repo-explainer-page .repo-explainer-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+.repo-explainer-page .explained-repo-header,
+.repo-explainer-page .explainer-cache,
+.repo-explainer-page .start-here-card,
+.repo-explainer-page .tree-section,
+.repo-explainer-page .explainer-caveat { grid-column: 1 / -1; }
+.repo-explainer-page .explained-repo-header {
+  gap: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--explainer-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #17291d08;
+}
+.repo-explainer-page .repo-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+}
+.repo-explainer-page .explained-repo-name h2 {
+  color: var(--explainer-ink);
+  font-size: 20px;
+  letter-spacing: -.5px;
+}
+.repo-explainer-page .explained-repo-title > p {
+  margin-top: 6px;
+  color: var(--explainer-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.repo-explainer-page .repo-stars { color: #685a34; font-size: 12px; }
+.repo-explainer-page .explainer-cache {
+  margin: -4px 2px 0;
+  color: #526c54;
+  font-size: 12px;
+}
+.repo-explainer-page .start-here-card {
+  gap: 14px;
+  padding: 17px 18px;
+  margin: 0;
+  background: #e9f2e6;
+  border: 1px solid #cddfc9;
+  border-radius: 12px;
+}
+.repo-explainer-page .start-here-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+}
+.repo-explainer-page .start-here-copy > span {
+  color: #3e6544;
+  font: 600 11px/1.4 'Google Sans', sans-serif;
+  letter-spacing: .07em;
+}
+.repo-explainer-page .start-here-copy h2 {
+  margin: 5px 0;
+  color: #243c28;
+  font-size: 18px;
+  letter-spacing: -.3px;
+}
+.repo-explainer-page .start-here-copy p {
+  color: #455b47;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.repo-explainer-page .start-here-card > a {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #d8e8d4;
+  color: #315d3e;
+}
+
+.repo-explainer-page .explainer-section {
+  min-width: 0;
+  padding: 19px;
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--explainer-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #17291d07;
+}
+.repo-explainer-page .explainer-section-heading { gap: 12px; }
+.repo-explainer-page .explainer-section-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #edf3eb;
+  color: #426d49;
+}
+.repo-explainer-page .explainer-section-heading > div:nth-child(2) > span {
+  color: #596d5a;
+  font: 600 10px/1.4 'Google Sans', sans-serif;
+  letter-spacing: .07em;
+}
+.repo-explainer-page .explainer-section-heading h2 {
+  margin-top: 3px;
+  color: #26372a;
+  font-size: 17px;
+  letter-spacing: -.3px;
+}
+.repo-explainer-page .readme-summary {
+  margin: 16px 0 12px;
+  color: #354338;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.repo-explainer-page .readme-missing {
+  color: #536154;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.repo-explainer-page .readme-link {
+  gap: 6px;
+  color: #315d3e;
+  font-size: 13px;
+  font-weight: 600;
+}
+.repo-explainer-page .language-bar {
+  height: 12px;
+  margin: 19px 0 15px;
+  gap: 3px;
+  border-radius: 8px;
+}
+.repo-explainer-page .language-bar span { border-radius: 6px; }
+.repo-explainer-page .language-legend { gap: 12px 16px; }
+.repo-explainer-page .language-legend > span { gap: 7px; color: #354338; font-size: 13px; }
+.repo-explainer-page .language-legend i { width: 9px; height: 9px; }
+.repo-explainer-page .language-legend small { color: #59695a; font-size: 11px; }
+
+.repo-explainer-page .tree-section { padding: 19px; }
+.repo-explainer-page .tree-guess-notice {
+  max-width: 200px;
+  color: #665d3f;
+  font: 500 11px/1.4 'Google Sans', sans-serif;
+  text-align: right;
+}
+.repo-explainer-page .tree-root {
+  margin-top: 16px;
+  padding: 11px 13px;
+  background: #f4f7f3;
+  border: 1px solid #e1e8df;
+  border-radius: 8px 8px 0 0;
+  color: #354338;
+  font: 11px/1.4 'DM Mono', monospace;
+}
+.repo-explainer-page .tree-branch-mark { color: #536b55; }
+.repo-explainer-page .repo-tree {
+  overflow: hidden;
+  border: 1px solid #e1e8df;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+.repo-explainer-page .tree-row {
+  min-height: 46px;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #fff;
+}
+.repo-explainer-page .tree-row:hover { background: #f8faf7; }
+.repo-explainer-page .tree-start { background: #f1f7ef; }
+.repo-explainer-page .tree-start:hover { background: #ebf4e9; }
+.repo-explainer-page .tree-expand { width: 22px; height: 26px; color: #465d48; }
+.repo-explainer-page .tree-expand-spacer { width: 22px; }
+.repo-explainer-page .tree-folder-icon { color: #547b59; }
+.repo-explainer-page .tree-file-icon { color: #667568; }
+.repo-explainer-page .tree-row > a {
+  color: #27372a;
+  font: 500 13px/1.4 'Google Sans', sans-serif;
+}
+.repo-explainer-page .tree-row > a:hover { color: #1c6b34; }
+.repo-explainer-page .tree-row > a svg { color: #5e735f; }
+.repo-explainer-page .tree-guess {
+  max-width: 48%;
+  color: #4e5d4e;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.repo-explainer-page .tree-beginner-tag {
+  padding: 5px 7px;
+  border-radius: 20px;
+  background: #dcebd9;
+  color: #285a32;
+  font: 600 10px/1.2 'Google Sans', sans-serif;
+  letter-spacing: .03em;
+}
+.repo-explainer-page .tree-children { margin-left: 29px; border-color: #dfe7dd; }
+.repo-explainer-page .tree-child { padding-left: 10px; }
+.repo-explainer-page .tree-more,
+.repo-explainer-page .tree-no-children {
+  padding: 12px 14px;
+  color: #526154;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.repo-explainer-page .explainer-caveat {
+  gap: 10px;
+  padding: 13px 15px;
+  margin: 0;
+  background: #f1f4ef;
+  border: 1px solid #e1e8df;
+  border-radius: 10px;
+  color: #426846;
+}
+.repo-explainer-page .explainer-caveat p {
+  color: #455649;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.repo-explainer-page .tool-sidebar {
+  position: sticky;
+  top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+}
+.repo-explainer-page .tool-sidebar .sidebar-top {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.repo-explainer-page .tool-sidebar .route-item {
+  gap: 11px;
+  padding: 15px 2px;
+  font-size: 13px;
+}
+.repo-explainer-page .tool-sidebar .route-index { font-size: 10px; }
+.repo-explainer-page .tool-sidebar .route-here { font-size: 8px; }
+.repo-explainer-page .tool-sidebar .sidebar-note { padding: 14px; border-radius: 8px; }
+.repo-explainer-page .tool-sidebar .sidebar-note p,
+.repo-explainer-page .explainer-sidebar-tip p { color: #435246; font-size: 12px; line-height: 1.6; }
+.repo-explainer-page .explainer-sidebar-tip > span { font-size: 9px; }
+.repo-explainer-page .tool-sidebar .finder-next { padding-top: 13px; font-size: 12px; }
+
+.repo-explainer-page .explainer-empty {
+  padding: 36px 24px;
+  margin-top: 18px;
+  background: linear-gradient(160deg, #fff, #f7faf6);
+  border: 1px solid var(--explainer-line);
+  border-radius: 14px;
+}
+.repo-explainer-page .explainer-empty-orbit { width: 54px; height: 54px; margin-bottom: 15px; }
+.repo-explainer-page .explainer-empty h2 { color: var(--explainer-ink); font-size: 22px; }
+.repo-explainer-page .explainer-empty > p { max-width: 480px; color: var(--explainer-muted); font-size: 14px; line-height: 1.7; }
+.repo-explainer-page .explainer-empty-steps { gap: 9px; margin-top: 23px; }
+.repo-explainer-page .explainer-empty-steps span { gap: 8px; padding: 10px 12px; border: 1px solid #e0e8dd; border-radius: 8px; color: #405344; font-size: 11px; }
+.repo-explainer-page .explainer-empty-steps i { color: #35643e; font-size: 10px; }
+
+@media (max-width: 900px) {
+  main.repo-explainer-page { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
+  .repo-explainer-page .tool-sidebar { position: static; }
+  .repo-explainer-page .tree-guess { font-size: 11px; }
+}
+
+@media (max-width: 680px) {
+  main.repo-explainer-page { display: flex; flex-direction: column; gap: 22px; padding-top: 40px; }
+  .repo-explainer-page .explainer-main,
+  .repo-explainer-page .tool-sidebar { width: 100%; }
+  .repo-explainer-page .page-title-line h1 { font-size: 40px; letter-spacing: -2px; }
+  .repo-explainer-page .page-intro { font-size: 15px; line-height: 1.65; }
+  .repo-explainer-page .repo-url-form { padding: 14px; }
+  .repo-explainer-page .repo-url-input-wrap { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; padding: 0 10px; }
+  .repo-explainer-page .repo-url-input-wrap > svg { grid-column: 1; }
+  .repo-explainer-page .repo-url-input-wrap input { grid-column: 2; width: 100%; height: 52px; font-size: 14px; }
+  .repo-explainer-page .repo-url-input-wrap button { grid-column: 1 / -1; min-height: 46px; margin: 0 0 8px; font-size: 14px; }
+  .repo-explainer-page .repo-form-hint-row { align-items: flex-start; flex-direction: column; gap: 2px; }
+  .repo-explainer-page .repo-form-hint-row .repo-form-hint { font-size: 11px; }
+  .repo-explainer-page .sample-repo-button { margin: 5px 0 0; font-size: 12px; }
+  .repo-explainer-page .repo-explainer-results { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .repo-explainer-page .repo-explainer-results > * { grid-column: 1; }
+  .repo-explainer-page .explained-repo-header { padding: 14px; }
+  .repo-explainer-page .explained-repo-name h2 { font-size: 16px; }
+  .repo-explainer-page .explained-repo-title > p { font-size: 11px; }
+  .repo-explainer-page .repo-stars { font-size: 10px; }
+  .repo-explainer-page .start-here-card { padding: 14px; }
+  .repo-explainer-page .start-here-copy h2 { font-size: 16px; }
+  .repo-explainer-page .start-here-copy p { font-size: 12px; }
+  .repo-explainer-page .explainer-section,
+  .repo-explainer-page .tree-section { padding: 15px; }
+  .repo-explainer-page .readme-summary { font-size: 13px; }
+  .repo-explainer-page .language-legend > span { font-size: 12px; }
+  .repo-explainer-page .tree-guess-notice { max-width: 130px; font-size: 10px; }
+  .repo-explainer-page .tree-row { min-height: 48px; gap: 7px; padding: 8px; flex-wrap: wrap; }
+  .repo-explainer-page .tree-row > a { font-size: 13px; }
+  .repo-explainer-page .tree-guess { flex-basis: 100%; max-width: none; margin: 0 0 2px 41px; font-size: 11px; }
+  .repo-explainer-page .tree-beginner-tag { font-size: 9px; }
+  .repo-explainer-page .explainer-sidebar { margin-top: 0; }
+  .repo-explainer-page .explainer-empty { padding: 28px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-explainer-page *, .repo-explainer-page *::before, .repo-explainer-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+
+/* Repo Explainer: softer workspace and clearer reading flow */
+main.repo-explainer-page {
+  max-width: 1240px;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 38px 28px 48px;
+  gap: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.repo-explainer-page .page-intro { max-width: 720px; font-size: 16px; }
+.repo-explainer-page .repo-url-form { background: #e6eee3; border-color: #d2dfcf; }
+.repo-explainer-page .repo-url-input-wrap { background: #fbfcf8; border-color: #cbd8c8; }
+.repo-explainer-page .explained-repo-header,
+.repo-explainer-page .explainer-section,
+.repo-explainer-page .explainer-empty,
+.repo-explainer-page .tool-sidebar {
+  background: #fbfcf8;
+  border-color: #dce5d9;
+  box-shadow: 0 3px 12px rgba(38, 60, 39, .035);
+}
+.repo-explainer-page .repo-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #d9e4d6;
+  border-radius: 10px;
+  background: #d9e4d6;
+}
+.repo-explainer-page .repo-facts > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 13px 15px;
+  background: #f8faf6;
+}
+.repo-explainer-page .repo-facts span,
+.repo-explainer-page .reading-route-heading > span {
+  color: #67806a;
+  font: 600 9px/1.35 var(--mono);
+  letter-spacing: .07em;
+}
+.repo-explainer-page .repo-facts b { overflow-wrap: anywhere; color: #29392d; font-size: 13px; font-weight: 600; }
+.repo-explainer-page .reading-route {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(180px, .72fr) minmax(0, 1.6fr);
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #dce5d9;
+  border-radius: 12px;
+  background: #f8faf6;
+}
+.repo-explainer-page .reading-route-heading h2 { margin: 7px 0 5px; color: #29392d; font-size: 18px; letter-spacing: -.35px; }
+.repo-explainer-page .reading-route-heading p { margin: 0; color: #637365; font-size: 12px; line-height: 1.55; }
+.repo-explainer-page .reading-route-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.repo-explainer-page .reading-route-steps a {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid #e0e8dd;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color .18s, background .18s, transform .18s;
+}
+.repo-explainer-page .reading-route-steps a:hover { transform: translateY(-2px); border-color: #9bb99a; background: #f0f6ed; }
+.repo-explainer-page .reading-route-steps i { flex: none; color: #51805a; font: 10px var(--mono); font-style: normal; }
+.repo-explainer-page .reading-route-steps span { display: grid; min-width: 0; gap: 4px; }
+.repo-explainer-page .reading-route-steps b { color: #304333; font-size: 11px; }
+.repo-explainer-page .reading-route-steps small { color: #69786a; font-size: 10px; line-height: 1.45; }
+.repo-explainer-page .reading-route-steps svg { flex: none; margin-left: auto; color: #67866a; }
+.repo-explainer-page .structure-intro { margin: 13px 0 0; color: #607062; font-size: 12px; line-height: 1.6; }
+.repo-explainer-page .tree-root { margin-top: 13px; }
+.theme-dark main.repo-explainer-page {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.theme-dark .repo-explainer-page .repo-url-form { background: #202c22; border-color: #3c4e3e; }
+.theme-dark .repo-explainer-page .repo-url-input-wrap { background: #151d17; border-color: #475a49; }
+.theme-dark .repo-explainer-page .explained-repo-header,
+.theme-dark .repo-explainer-page .explainer-section,
+.theme-dark .repo-explainer-page .explainer-empty,
+.theme-dark .repo-explainer-page .tool-sidebar { background: #202a22; border-color: #394a3b; }
+.theme-dark .repo-explainer-page .repo-facts { background: #3b4d3d; border-color: #3b4d3d; }
+.theme-dark .repo-explainer-page .repo-facts > div { background: #202a22; }
+.theme-dark .repo-explainer-page .repo-facts span,
+.theme-dark .repo-explainer-page .reading-route-heading > span { color: #a5c6a5; }
+.theme-dark .repo-explainer-page .repo-facts b,
+.theme-dark .repo-explainer-page .reading-route-heading h2 { color: #e8f0e8; }
+.theme-dark .repo-explainer-page .reading-route { background: #1d281f; border-color: #394a3b; }
+.theme-dark .repo-explainer-page .reading-route-heading p,
+.theme-dark .repo-explainer-page .structure-intro { color: #b4c2b5; }
+.theme-dark .repo-explainer-page .reading-route-steps a { background: #263329; border-color: #3d5040; }
+.theme-dark .repo-explainer-page .reading-route-steps a:hover { background: #304533; border-color: #6f9a72; }
+.theme-dark .repo-explainer-page .reading-route-steps b { color: #e8f0e8; }
+.theme-dark .repo-explainer-page .reading-route-steps small { color: #bdcbbd; }
+@media (max-width: 900px) {
+  main.repo-explainer-page { width: min(100% - 32px, 760px); padding: 28px 20px 36px; }
+  .repo-explainer-page .reading-route { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  main.repo-explainer-page { width: calc(100% - 20px); padding: 25px 12px 28px; border-radius: 13px; }
+  .repo-explainer-page .repo-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repo-explainer-page .repo-facts > div { padding: 11px; }
+  .repo-explainer-page .repo-facts b { font-size: 12px; }
+  .repo-explainer-page .reading-route { padding: 14px; }
+  .repo-explainer-page .reading-route-steps { grid-template-columns: 1fr; }
+}
+
+/* Calm off-white surfaces for the green RepoCompass palette */
+.app:not(.theme-dark) .repo-explainer-page .repo-url-form { background: #edf3e9; border-color: #d9e5d5; }
+.app:not(.theme-dark) .repo-explainer-page .repo-url-input-wrap { background: #fffefa; border-color: #d2ded0; }
+.app:not(.theme-dark) .repo-explainer-page .explained-repo-header,
+.app:not(.theme-dark) .repo-explainer-page .explainer-section,
+.app:not(.theme-dark) .repo-explainer-page .tool-sidebar { background: #fbfcf8; border-color: #dfe8dc; }
+.app:not(.theme-dark) .repo-explainer-page .start-here-card,
+.app:not(.theme-dark) .repo-explainer-page .reading-route { background: #eef4eb; border-color: #d8e5d4; }
+.app:not(.theme-dark) .repo-explainer-page .repo-facts { background: #dce7d9; border-color: #dce7d9; }
+.app:not(.theme-dark) .repo-explainer-page .repo-facts > div { background: #fbfcf8; }
+.app:not(.theme-dark) .repo-explainer-page .reading-route-steps a { background: #fffefa; border-color: #dfe8dc; }
+.app:not(.theme-dark) .repo-explainer-page .reading-route-steps a:hover { background: #e5f0e2; border-color: #9db99c; }
+.app:not(.theme-dark) .repo-explainer-page .tree-root { background: #f1f5ef; border-color: #dce6d9; }
+.app:not(.theme-dark) .repo-explainer-page .repo-tree { border-color: #dce6d9; }
+.app:not(.theme-dark) .repo-explainer-page .tree-row { background: #fffefa; }
+.app:not(.theme-dark) .repo-explainer-page .tree-row:nth-child(even) { background: #f8faf6; }
+.app:not(.theme-dark) .repo-explainer-page .tree-start,
+.app:not(.theme-dark) .repo-explainer-page .tree-start:hover { background: #eaf3e7; }
+.app:not(.theme-dark) .repo-explainer-page .explainer-caveat { background: #f0f4ed; border-color: #dfe7dc; }
+
+/* Keep Repo Explainer surfaces transparent and keep icon boxes aligned. */
+.repo-explainer-page .repo-url-form,
+.repo-explainer-page .explained-repo-header,
+.repo-explainer-page .start-here-card,
+.repo-explainer-page .repo-facts,
+.repo-explainer-page .repo-facts > div,
+.repo-explainer-page .reading-route,
+.repo-explainer-page .reading-route-steps a,
+.repo-explainer-page .explainer-section,
+.repo-explainer-page .tree-root,
+.repo-explainer-page .tree-row,
+.repo-explainer-page .tree-start,
+.repo-explainer-page .explainer-caveat,
+.repo-explainer-page .explainer-empty,
+.repo-explainer-page .tool-sidebar {
+  background: transparent;
+  box-shadow: none;
+}
+.repo-explainer-page .repo-url-form,
+.repo-explainer-page .explained-repo-header,
+.repo-explainer-page .start-here-card,
+.repo-explainer-page .reading-route,
+.repo-explainer-page .explainer-section,
+.repo-explainer-page .explainer-caveat,
+.repo-explainer-page .explainer-empty,
+.repo-explainer-page .tool-sidebar { border-color: rgba(87, 119, 89, .28); }
+.repo-explainer-page .repo-avatar,
+.repo-explainer-page .start-here-icon,
+.repo-explainer-page .explainer-section-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  align-self: center;
+  line-height: 0;
+}
+.repo-explainer-page .repo-avatar svg,
+.repo-explainer-page .start-here-icon svg,
+.repo-explainer-page .explainer-section-icon svg,
+.repo-explainer-page .tree-folder-icon,
+.repo-explainer-page .tree-file-icon {
+  display: block;
+  flex: 0 0 auto;
+}
+.repo-explainer-page .tree-row { align-items: center; }
+.repo-explainer-page .tree-row > a { display: inline-flex; align-items: center; }
+.repo-explainer-page .explainer-section-heading { align-items: center; }
+.theme-dark .repo-explainer-page :is(.repo-url-form, .explained-repo-header, .start-here-card, .repo-facts, .repo-facts > div, .reading-route, .reading-route-steps a, .explainer-section, .tree-root, .tree-row, .tree-start, .explainer-caveat, .explainer-empty, .tool-sidebar) {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Clear, text-first layouts for Repo Explainer and Setup Checker */
+.app:not(.theme-dark) .repo-explainer-page,
+.app:not(.theme-dark) .setup-checker-page { color: #243329; }
+.app:not(.theme-dark) .repo-explainer-page .repo-url-form,
+.app:not(.theme-dark) .repo-explainer-page .explained-repo-header,
+.app:not(.theme-dark) .repo-explainer-page .start-here-card,
+.app:not(.theme-dark) .repo-explainer-page .repo-facts,
+.app:not(.theme-dark) .repo-explainer-page .repo-facts > div,
+.app:not(.theme-dark) .repo-explainer-page .reading-route,
+.app:not(.theme-dark) .repo-explainer-page .reading-route-steps a,
+.app:not(.theme-dark) .repo-explainer-page .explainer-section,
+.app:not(.theme-dark) .repo-explainer-page .tree-root,
+.app:not(.theme-dark) .repo-explainer-page .tree-row,
+.app:not(.theme-dark) .repo-explainer-page .tree-start,
+.app:not(.theme-dark) .repo-explainer-page .explainer-caveat,
+.app:not(.theme-dark) .repo-explainer-page .explainer-empty,
+.app:not(.theme-dark) .setup-checker-page .setup-download-card,
+.app:not(.theme-dark) .setup-checker-page .setup-requirements-section,
+.app:not(.theme-dark) .setup-checker-page .setup-steps-section,
+.app:not(.theme-dark) .setup-checker-page .setup-safety-note,
+.app:not(.theme-dark) .setup-checker-page .requirements-list,
+.app:not(.theme-dark) .setup-checker-page .setup-steps,
+.app:not(.theme-dark) .setup-checker-page .requirement-row,
+.app:not(.theme-dark) .setup-checker-page .setup-steps li {
+  background: transparent;
+  box-shadow: none;
+}
+.repo-explainer-page .explained-repo-header,
+.repo-explainer-page .repo-facts,
+.repo-explainer-page .reading-route,
+.repo-explainer-page .explainer-section,
+.repo-explainer-page .explainer-caveat,
+.setup-checker-page .setup-download-card,
+.setup-checker-page .requirements-list,
+.setup-checker-page .setup-steps { border-color: rgba(75, 117, 81, .34); }
+.repo-explainer-page .page-intro,
+.setup-checker-page .page-intro { max-width: 760px; font-size: 17px; line-height: 1.75; color: #536557; }
+.repo-explainer-page .repo-url-form { padding: 18px 0; border: 0; }
+.repo-explainer-page .repo-url-form > label { color: #48684c; font-size: 12px; }
+.repo-explainer-page .repo-url-input-wrap { min-height: 58px; background: #f8faf6; border: 1px solid #b9cbb7; }
+.repo-explainer-page .repo-url-input-wrap input { font-size: 16px; }
+.repo-explainer-page .explained-repo-header { padding: 19px 0; border-width: 1px 0; border-radius: 0; }
+.repo-explainer-page .explained-repo-title > p { font-size: 15px; line-height: 1.6; }
+.repo-explainer-page .explained-repo-name a { color: #386d43; font-size: 12px; font-weight: 600; }
+.repo-explainer-page .repo-facts { border: 0; border-top: 1px solid rgba(75,117,81,.3); border-bottom: 1px solid rgba(75,117,81,.3); border-radius: 0; }
+.repo-explainer-page .repo-facts > div { padding: 15px 12px; }
+.repo-explainer-page .repo-facts span,
+.repo-explainer-page .reading-route-heading > span { font-size: 10px; color: #56745a; }
+.repo-explainer-page .repo-facts b { font-size: 14px; color: #25382a; }
+.repo-explainer-page .start-here-card { padding: 20px 0; border: 0; border-bottom: 1px solid rgba(75,117,81,.3); border-radius: 0; }
+.repo-explainer-page .start-here-copy h2,
+.repo-explainer-page .reading-route-heading h2,
+.repo-explainer-page .explainer-section-heading h2 { font-size: 20px; line-height: 1.3; color: #26382a; }
+.repo-explainer-page .start-here-copy p,
+.repo-explainer-page .reading-route-heading p,
+.repo-explainer-page .structure-intro,
+.repo-explainer-page .readme-summary,
+.repo-explainer-page .readme-missing { font-size: 15px; line-height: 1.7; color: #4c5f4e; }
+.repo-explainer-page .start-here-card > a { width: auto; padding: 10px 12px; border: 1px solid #9db99d; border-radius: 7px; background: transparent; color: #315d3e; font-size: 12px; font-weight: 600; }
+.repo-explainer-page .reading-route { padding: 20px 0; border-width: 1px 0; border-radius: 0; }
+.repo-explainer-page .reading-route-steps { gap: 0; }
+.repo-explainer-page .reading-route-steps a { padding: 12px; border: 0; border-left: 1px solid rgba(75,117,81,.28); border-radius: 0; background: transparent; }
+.repo-explainer-page .reading-route-steps a:hover { transform: none; background: rgba(225,238,222,.5); }
+.repo-explainer-page .reading-route-steps b { font-size: 13px; color: #2a3e2d; }
+.repo-explainer-page .reading-route-steps small { font-size: 12px; color: #536657; }
+.repo-explainer-page .explainer-section { padding: 20px 0; border-width: 0 0 1px; border-radius: 0; }
+.repo-explainer-page .explainer-section-heading { gap: 0; }
+.repo-explainer-page .explainer-section-heading > div:nth-child(2) > span { font-size: 10px; color: #56745a; }
+.repo-explainer-page .language-legend > span { font-size: 14px; color: #354b39; }
+.repo-explainer-page .language-legend small { font-size: 12px; color: #536657; }
+.repo-explainer-page .tree-guess-notice { font-size: 12px; color: #58725a; }
+.repo-explainer-page .tree-root { padding: 13px 0; border: 0; border-bottom: 1px solid #cbd9c8; border-radius: 0; font-size: 12px; }
+.repo-explainer-page .repo-tree { border: 0; border-radius: 0; }
+.repo-explainer-page .tree-row,
+.repo-explainer-page .tree-start,
+.repo-explainer-page .tree-start:hover { min-height: 48px; padding: 9px 4px; background: transparent; border-bottom: 1px solid rgba(75,117,81,.2); }
+.repo-explainer-page .tree-row > a { font-size: 14px; color: #293c2c; }
+.repo-explainer-page .tree-kind { flex: 0 0 40px; color: #69806a; font: 9px var(--mono); letter-spacing: .05em; }
+.repo-explainer-page .tree-expand { width: 24px; height: 24px; color: #315d3e; font-size: 16px; }
+.repo-explainer-page .tree-beginner-tag { background: transparent; border: 1px solid #a5bea2; color: #416b47; }
+.repo-explainer-page .tree-guess { color: #536657; font-size: 12px; }
+.repo-explainer-page .explainer-caveat { padding: 14px 0; border-width: 0 0 1px; border-radius: 0; color: #536657; font-size: 13px; }
+.repo-explainer-page .explainer-empty { padding: 28px 0; border: 0; border-bottom: 1px solid rgba(75,117,81,.3); border-radius: 0; }
+.repo-explainer-page .explainer-empty h2 { color: #26382a; font-size: 23px; }
+.repo-explainer-page .explainer-empty > p { color: #4c5f4e; font-size: 15px; }
+.setup-checker-page .setup-main { max-width: 900px; }
+.setup-checker-page .setup-download-card,
+.setup-checker-page .setup-requirements-section,
+.setup-checker-page .setup-steps-section { padding: 20px 0; border: 0; border-bottom: 1px solid rgba(75,117,81,.3); border-radius: 0; }
+.setup-checker-page .setup-download-top > div > span { font-size: 10px; color: #56745a; }
+.setup-checker-page .setup-download-top h2,
+.setup-checker-page .setup-section-heading h2 { font-size: 21px; color: #26382a; }
+.setup-checker-page :is(.setup-download-card > p, .setup-config-note, .setup-steps p, .setup-safety-note p) { color: #4c5f4e; font-size: 15px; line-height: 1.7; }
+.setup-checker-page .setup-download-actions { gap: 14px; margin-top: 17px; }
+.setup-checker-page .setup-download-actions .button-primary { padding: 12px 16px; font-size: 13px; }
+.setup-checker-page .setup-config-download { padding: 10px 12px; border: 1px solid #9db99d; border-radius: 7px; font-size: 13px; }
+.setup-checker-page .download-pair-note { color: #59705b; font-size: 12px; }
+.setup-checker-page .config-chip { padding: 8px 10px; color: #49694c; font-size: 10px; }
+.setup-checker-page .requirements-list { margin-top: 15px; border-width: 1px 0; border-radius: 0; }
+.setup-checker-page .requirement-row { grid-template-columns: 140px 100px minmax(0, 1fr); gap: 12px; padding: 13px 5px; border-bottom: 1px solid rgba(75,117,81,.2); }
+.setup-checker-page .requirement-row:last-child { border-bottom: 0; }
+.setup-checker-page .requirement-name { font-size: 15px; color: #293c2c; }
+.setup-checker-page .requirement-version { font-size: 13px; color: #456849; }
+.setup-checker-page .requirement-row p { font-size: 13px; line-height: 1.55; color: #536657; }
+.setup-checker-page .setup-steps { margin-top: 14px; border-width: 1px 0; border-radius: 0; }
+.setup-checker-page .setup-steps li { gap: 15px; padding: 15px 4px; border-bottom: 1px solid rgba(75,117,81,.2); }
+.setup-checker-page .setup-steps li > span { font: 12px var(--mono); color: #4d7954; }
+.setup-checker-page .setup-steps b { font-size: 15px; color: #293c2c; }
+.setup-checker-page .setup-steps p { font-size: 13px; }
+.setup-checker-page .setup-steps code { padding: 3px 6px; background: #e9f0e6; color: #315d3e; }
+.setup-checker-page .setup-safety-note { padding: 16px 0; border-bottom: 1px solid rgba(75,117,81,.3); }
+.theme-dark .repo-explainer-page :is(.page-intro, .start-here-copy p, .reading-route-heading p, .structure-intro, .readme-summary, .readme-missing, .tree-guess, .explainer-empty > p),
+.theme-dark .setup-checker-page :is(.page-intro, .setup-download-card > p, .setup-config-note, .requirement-row p, .setup-steps p, .setup-safety-note p) { color: #d1ded1; }
+.theme-dark .repo-explainer-page :is(.start-here-copy h2, .reading-route-heading h2, .explainer-section-heading h2, .repo-facts b, .reading-route-steps b, .tree-row > a, .explainer-empty h2),
+.theme-dark .setup-checker-page :is(.setup-download-top h2, .setup-section-heading h2, .requirement-name, .setup-steps b) { color: #edf4ed; }
+.theme-dark .repo-explainer-page .tree-kind,
+.theme-dark .repo-explainer-page .reading-route-steps small,
+.theme-dark .setup-checker-page .requirement-version { color: #b7cbb8; }
+@media (max-width: 680px) {
+  .repo-explainer-page .repo-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repo-explainer-page .reading-route { grid-template-columns: 1fr; }
+  .repo-explainer-page .reading-route-steps { grid-template-columns: 1fr; }
+  .repo-explainer-page .reading-route-steps a { border-left: 0; border-top: 1px solid rgba(75,117,81,.2); }
+  .setup-checker-page .requirement-row { grid-template-columns: 1fr auto; }
+  .setup-checker-page .requirement-row p { grid-column: 1 / -1; }
+}
+
+/* Borderless glass panels for the repository and setup tools. */
+.repo-explainer-page,
+.setup-checker-page {
+  --tool-glass: rgba(255, 255, 255, .48);
+  --tool-glass-inner: rgba(248, 251, 246, .42);
+}
+.theme-dark .repo-explainer-page,
+.theme-dark .setup-checker-page {
+  --tool-glass: rgba(27, 38, 29, .58);
+  --tool-glass-inner: rgba(35, 49, 37, .48);
+}
+
+.repo-explainer-page .border-glow-card.border-glow-shell,
+.setup-checker-page .border-glow-card.border-glow-shell {
+  margin-block: 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--tool-glass);
+  box-shadow: 0 12px 34px rgba(35, 55, 39, .07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.theme-dark .repo-explainer-page .border-glow-card.border-glow-shell,
+.theme-dark .setup-checker-page .border-glow-card.border-glow-shell {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .15);
+}
+
+.repo-explainer-page :is(
+  .repo-url-form, .explained-repo-header, .repo-facts, .start-here-card,
+  .reading-route, .explainer-section, .explainer-caveat, .explainer-empty
+),
+.setup-checker-page :is(
+  .setup-download-card, .setup-requirements-section, .setup-steps-section,
+  .setup-safety-note
+) {
+  margin: 0;
+  padding: 22px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.repo-explainer-page .repo-facts { padding: 12px; }
+.repo-explainer-page .repo-facts > div {
+  border: 0;
+  border-radius: 11px;
+  background: var(--tool-glass-inner);
+}
+.repo-explainer-page .reading-route-steps { gap: 10px; }
+.repo-explainer-page .reading-route-steps a {
+  padding: 13px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--tool-glass-inner);
+}
+.repo-explainer-page .reading-route-steps a:hover {
+  transform: none;
+  border: 0;
+  background: var(--tool-glass-inner);
+}
+.repo-explainer-page .start-here-card > a,
+.setup-checker-page .setup-config-download {
+  border: 0;
+  border-radius: 9px;
+  background: var(--tool-glass-inner);
+}
+.repo-explainer-page .tree-root,
+.repo-explainer-page .repo-tree,
+.repo-explainer-page .tree-row,
+.repo-explainer-page .tree-start {
+  border: 0;
+}
+.repo-explainer-page .tree-root { padding: 13px 14px; border-radius: 10px; background: var(--tool-glass-inner); }
+.repo-explainer-page .tree-row,
+.repo-explainer-page .tree-start { border-radius: 8px; }
+
+.setup-checker-page .requirements-list,
+.setup-checker-page .setup-steps {
+  margin: 14px 0 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--tool-glass-inner);
+}
+.setup-checker-page .requirement-row,
+.setup-checker-page .setup-steps li,
+.setup-checker-page .requirement-row:nth-child(even),
+.setup-checker-page .setup-steps li:nth-child(even) {
+  background: transparent;
+}
+.setup-checker-page .setup-config-state,
+.setup-checker-page .setup-config-error {
+  border: 0;
+  border-radius: 10px;
+  background: var(--tool-glass-inner);
+  padding: 14px 16px;
+}
+
+@media (max-width: 680px) {
+  .repo-explainer-page :is(
+    .repo-url-form, .explained-repo-header, .repo-facts, .start-here-card,
+    .reading-route, .explainer-section, .explainer-caveat, .explainer-empty
+  ),
+  .setup-checker-page :is(
+    .setup-download-card, .setup-requirements-section, .setup-steps-section,
+    .setup-safety-note
+  ) {
+    padding: 16px;
+  }
+}
+
+/* Final responsive repo search layout: roomy field with an action anchored right. */
+.repo-explainer-page .repo-url-form {
+  padding: 23px;
+  border: 1px solid #d9e4d7;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f0f5ee, #fafbf8);
+  box-shadow: 0 12px 30px rgba(28, 48, 30, .06);
+}
+.repo-explainer-page .repo-url-form > label { display: block; margin-bottom: 12px; }
+.repo-explainer-page .repo-url-input-wrap {
+  min-height: 62px;
+  padding: 5px 6px 5px 16px;
+  gap: 13px;
+  border-radius: 11px;
+}
+.repo-explainer-page .repo-url-input-wrap input { flex: 1; height: 50px; min-width: 0; }
+.repo-explainer-page .repo-url-input-wrap button {
+  min-height: 48px;
+  margin: 0 0 0 auto;
+  padding-inline: 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.repo-explainer-page .repo-form-hint-row { align-items: center; gap: 10px 18px; margin-top: 14px; }
+.repo-explainer-page .sample-repo-button { margin-top: 0; }
+
+@media (max-width: 680px) {
+  .repo-explainer-page .repo-url-form { padding: 17px; }
+  .repo-explainer-page .repo-url-input-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+    padding: 7px 10px;
+  }
+  .repo-explainer-page .repo-url-input-wrap input {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 48px;
+  }
+  .repo-explainer-page .repo-url-input-wrap button {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    min-height: 44px;
+    margin: 0 0 5px;
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .repo-explainer-page .repo-form-hint-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+}

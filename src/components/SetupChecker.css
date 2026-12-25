@@ -1,0 +1,366 @@
+﻿/* Comfortable reading scale and spacing for the Setup Checker. */
+main.setup-checker-page {
+  --setup-ink: #202b23;
+  --setup-body: #435246;
+  --setup-muted: #526154;
+  --setup-green: #315d3e;
+  --setup-border: #dfe6dd;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 40px;
+  padding-top: 54px;
+  color: var(--setup-ink);
+}
+
+.setup-checker-page .setup-main { min-width: 0; }
+.setup-checker-page .page-title-line { margin-top: 17px; }
+.setup-checker-page .page-title-line h1 {
+  font-size: clamp(42px, 5vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -2.6px;
+}
+.setup-checker-page .page-intro {
+  max-width: 680px;
+  margin: 14px 0 26px;
+  color: var(--setup-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.setup-checker-page .setup-download-card {
+  padding: 24px;
+  background: linear-gradient(135deg, #eef3ec, #f7f9f5);
+  border: 1px solid #d9e4d7;
+  border-radius: 14px;
+}
+.setup-checker-page .setup-download-top { align-items: center; gap: 14px; }
+.setup-checker-page .setup-download-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.setup-checker-page .setup-download-top > div:last-child > span {
+  color: #405b43;
+  font: 600 11px/1.45 'Google Sans', sans-serif;
+  letter-spacing: .06em;
+}
+.setup-checker-page .setup-download-top h2 {
+  margin-top: 6px;
+  color: #26372a;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -.4px;
+}
+.setup-checker-page .setup-download-card > p {
+  max-width: 620px;
+  margin: 16px 0;
+  color: var(--setup-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.setup-checker-page .setup-download-actions { gap: 14px; }
+.setup-checker-page .setup-download-actions .button-primary {
+  min-height: 48px;
+  padding: 0 17px;
+  gap: 9px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.setup-checker-page .setup-config-download {
+  min-height: 44px;
+  gap: 8px;
+  padding: 9px 4px;
+  color: #315d3e;
+  font-size: 13px;
+  font-weight: 600;
+}
+.setup-checker-page .download-pair-note {
+  gap: 8px;
+  margin-top: 15px;
+  color: #435246;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.setup-checker-page :is(a, button):focus-visible {
+  outline: 3px solid #57815d;
+  outline-offset: 3px;
+}
+
+.setup-checker-page .setup-requirements-section,
+.setup-checker-page .setup-steps-section { margin-top: 30px; }
+.setup-checker-page .setup-section-heading { align-items: end; gap: 14px; }
+.setup-checker-page .setup-section-heading > div > .eyebrow { font-size: 10px; }
+.setup-checker-page .setup-section-heading h2 {
+  margin-top: 7px;
+  color: #26372a;
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -.5px;
+}
+.setup-checker-page .config-chip {
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: #435246;
+  font: 11px/1.35 'DM Mono', monospace;
+}
+.setup-checker-page .setup-config-note {
+  margin: 10px 0 13px;
+  color: #435246;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.setup-checker-page .requirements-list {
+  overflow: hidden;
+  border: 1px solid var(--setup-border);
+  border-radius: 10px;
+  background: #fff;
+}
+.setup-checker-page .requirement-row {
+  grid-template-columns: 36px 112px 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 15px;
+  border-bottom-color: #e8ede7;
+}
+.setup-checker-page .requirement-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+.setup-checker-page .requirement-name {
+  color: #293b2c;
+  font-size: 15px;
+}
+.setup-checker-page .requirement-version {
+  color: #315d3e;
+  font: 600 13px/1.4 'DM Mono', monospace;
+}
+.setup-checker-page .requirement-row p {
+  color: #435246;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.setup-checker-page .requirement-row p a { color: #245d32; }
+.setup-checker-page .setup-config-state {
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 8px;
+  color: #435246;
+  font-size: 13px;
+}
+.setup-checker-page .setup-config-error {
+  gap: 10px;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.setup-checker-page .setup-config-error button { gap: 6px; font-size: 12px; }
+
+.setup-checker-page .setup-steps {
+  overflow: hidden;
+  margin-top: 14px;
+  border: 1px solid var(--setup-border);
+  border-radius: 10px;
+  background: #fff;
+}
+.setup-checker-page .setup-steps li { gap: 15px; padding: 16px; }
+.setup-checker-page .setup-steps > li > span {
+  min-width: 30px;
+  color: #315d3e;
+  font: 600 12px/1.5 'DM Mono', monospace;
+}
+.setup-checker-page .setup-steps b {
+  color: #26372a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.setup-checker-page .setup-steps p {
+  margin-top: 5px;
+  color: #435246;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.setup-checker-page .setup-steps code {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid #e0e7de;
+  border-radius: 5px;
+  background: #f2f6f0;
+  color: #254f30;
+  font: 12px/1.4 'DM Mono', monospace;
+}
+.setup-checker-page .setup-command { gap: 10px; }
+.setup-checker-page .setup-command span { color: #435246; font-size: 12px; }
+.setup-checker-page .setup-safety-note {
+  gap: 11px;
+  padding: 14px 15px;
+  margin-top: 14px;
+  border: 1px solid #dce7d9;
+  border-radius: 10px;
+}
+.setup-checker-page .setup-safety-note > span { width: 28px; height: 28px; border-radius: 8px; }
+.setup-checker-page .setup-safety-note p { color: #354b38; font-size: 12px; line-height: 1.65; }
+
+.setup-checker-page .setup-sidebar {
+  position: sticky;
+  top: 18px;
+  padding: 18px;
+  border-radius: 12px;
+}
+.setup-checker-page .setup-sidebar .sidebar-top { font-size: 10px; line-height: 1.4; }
+.setup-checker-page .setup-sidebar .route-item { gap: 11px; padding: 15px 2px; font-size: 13px; }
+.setup-checker-page .setup-sidebar .route-index { font-size: 10px; }
+.setup-checker-page .setup-sidebar .route-here { font-size: 8px; }
+.setup-checker-page .setup-sidebar-box { gap: 10px; padding: 14px; border-radius: 8px; }
+.setup-checker-page .setup-sidebar-box p { color: #354b38; font-size: 12px; line-height: 1.6; }
+.setup-checker-page .setup-sidebar-mini > span { color: #435246; font-size: 10px; }
+.setup-checker-page .setup-sidebar-mini p { gap: 8px; color: #354b38; font: 11px/1.5 'DM Mono', monospace; overflow-wrap: anywhere; }
+.setup-checker-page .setup-sidebar .finder-next { padding-top: 13px; font-size: 12px; }
+
+@media (max-width: 900px) {
+  main.setup-checker-page { grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; }
+  .setup-checker-page .setup-sidebar { position: static; }
+  .setup-checker-page .requirement-row { grid-template-columns: 36px 90px 88px minmax(0, 1fr); gap: 9px; }
+}
+
+@media (max-width: 680px) {
+  main.setup-checker-page { display: flex; flex-direction: column; gap: 22px; padding-top: 40px; }
+  .setup-checker-page .setup-main,
+  .setup-checker-page .setup-sidebar { width: 100%; }
+  .setup-checker-page .page-title-line h1 { font-size: 40px; letter-spacing: -2px; }
+  .setup-checker-page .page-intro { font-size: 15px; line-height: 1.65; }
+  .setup-checker-page .setup-download-card { padding: 17px; }
+  .setup-checker-page .setup-download-top { align-items: flex-start; }
+  .setup-checker-page .setup-download-top > div:last-child > span { font-size: 10px; }
+  .setup-checker-page .setup-download-top h2 { font-size: 19px; }
+  .setup-checker-page .setup-download-card > p { font-size: 14px; }
+  .setup-checker-page .setup-download-actions { align-items: stretch; flex-direction: column; gap: 7px; }
+  .setup-checker-page .setup-download-actions .button-primary { justify-content: center; }
+  .setup-checker-page .setup-config-download { justify-content: center; }
+  .setup-checker-page .setup-section-heading { align-items: flex-start; flex-direction: column; }
+  .setup-checker-page .setup-section-heading h2 { font-size: 21px; }
+  .setup-checker-page .config-chip { max-width: 100%; font-size: 10px; overflow-wrap: anywhere; }
+  .setup-checker-page .setup-config-note { font-size: 12px; }
+  .setup-checker-page .requirement-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px 10px; padding: 13px; }
+  .setup-checker-page .requirement-row p { grid-column: 2 / -1; font-size: 12px; line-height: 1.6; }
+  .setup-checker-page .requirement-name { font-size: 15px; }
+  .setup-checker-page .requirement-version { font-size: 12px; }
+  .setup-checker-page .setup-steps li { gap: 10px; padding: 14px 12px; }
+  .setup-checker-page .setup-steps b { font-size: 14px; }
+  .setup-checker-page .setup-steps p { font-size: 12px; }
+  .setup-checker-page .setup-command { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .setup-checker-page .setup-sidebar { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-checker-page *, .setup-checker-page *::before, .setup-checker-page *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+
+/* Calm off-white surfaces for the green RepoCompass palette */
+.app:not(.theme-dark) .setup-checker-page .setup-download-card {
+  background: #edf3e9;
+  border-color: #d9e5d5;
+}
+.app:not(.theme-dark) .setup-checker-page .setup-download-icon,
+.app:not(.theme-dark) .setup-checker-page .requirement-icon {
+  background: #e4eee1;
+  color: #426e49;
+}
+.app:not(.theme-dark) .setup-checker-page .requirements-list,
+.app:not(.theme-dark) .setup-checker-page .setup-steps {
+  background: #fbfcf8;
+  border-color: #dfe8dc;
+}
+.app:not(.theme-dark) .setup-checker-page .requirement-row,
+.app:not(.theme-dark) .setup-checker-page .setup-steps li {
+  background: #fffefa;
+  border-color: #e5ece2;
+}
+.app:not(.theme-dark) .setup-checker-page .requirement-row:nth-child(even),
+.app:not(.theme-dark) .setup-checker-page .setup-steps li:nth-child(even) {
+  background: #f6f9f3;
+}
+.app:not(.theme-dark) .setup-checker-page .config-chip,
+.app:not(.theme-dark) .setup-checker-page .setup-steps code {
+  background: #eaf1e7;
+  border-color: #dce7d9;
+  color: #49694c;
+}
+.app:not(.theme-dark) .setup-checker-page .setup-safety-note {
+  background: #edf4ea;
+}
+.app:not(.theme-dark) .setup-checker-page .setup-safety-note > span {
+  background: #dcebd8;
+  color: #3f7148;
+}
+/* Text-first Setup Checker: quiet surfaces, clear hierarchy, and no icon tiles. */
+.app:not(.theme-dark) .setup-checker-page .setup-download-card,
+.app:not(.theme-dark) .setup-checker-page .setup-requirements-section,
+.app:not(.theme-dark) .setup-checker-page .setup-steps-section,
+.app:not(.theme-dark) .setup-checker-page .setup-safety-note,
+.app:not(.theme-dark) .setup-checker-page .requirements-list,
+.app:not(.theme-dark) .setup-checker-page .setup-steps,
+.app:not(.theme-dark) .setup-checker-page .requirement-row,
+.app:not(.theme-dark) .setup-checker-page .setup-steps li { background: transparent; box-shadow: none; }
+.theme-dark .setup-checker-page .setup-download-card,
+.theme-dark .setup-checker-page .setup-requirements-section,
+.theme-dark .setup-checker-page .setup-steps-section,
+.theme-dark .setup-checker-page .setup-safety-note,
+.theme-dark .setup-checker-page .requirements-list,
+.theme-dark .setup-checker-page .setup-steps,
+.theme-dark .setup-checker-page .requirement-row,
+.theme-dark .setup-checker-page .setup-steps li { background: transparent; box-shadow: none; }
+.setup-checker-page .setup-download-top { align-items: flex-start; }
+.setup-checker-page .setup-download-top > div { width: 100%; }
+.setup-checker-page .setup-config-error { padding: 14px 0; }
+.setup-checker-page .requirement-icon, .setup-checker-page .setup-download-icon { display: none; }
+.setup-checker-page .setup-requirements-section, .setup-checker-page .setup-steps-section { min-width: 0; }
+
+.setup-repository-section { padding: 23px; background: linear-gradient(135deg, #f0f5ee, #fafbf8); border: 1px solid #d9e4d7; border-radius: 16px; box-shadow: 0 12px 30px rgba(28, 48, 30, .06); }
+.setup-repository-section > label { display: block; margin-bottom: 12px; color: #38583d; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.setup-repository-input-wrap { min-height: 62px; display: flex; align-items: center; gap: 13px; padding: 5px 6px 5px 16px; background: #fff; border: 1px solid #cfd9cd; border-radius: 11px; transition: border-color .18s, box-shadow .18s; }
+.setup-repository-input-wrap:focus-within { border-color: #4d7c54; box-shadow: 0 0 0 4px #5d855d25; }
+.setup-repository-input-wrap > svg { flex: none; color: #526f55; }
+.setup-repository-input-wrap input { flex: 1; min-width: 0; height: 50px; padding: 0; border: 0; outline: 0; background: transparent; color: #202b23; font: 15px/1.4 'Google Sans', sans-serif; }
+.setup-repository-input-wrap input::placeholder { color: #718071; opacity: 1; }
+.setup-repository-input-wrap button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-left: auto; padding: 0 18px; border: 0; border-radius: 8px; background: #315d3e; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.setup-repository-input-wrap button:hover { background: #244b31; }
+.setup-repository-input-wrap button:disabled { opacity: .65; cursor: wait; }
+.setup-repository-form > p { margin: 9px 0 0; color: #647466; font-size: 12px; line-height: 1.55; }
+.setup-language-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 16px; }
+.setup-language-tags > span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #d5e2d2; border-radius: 7px; background: #eaf2e7; color: #315d3e; font-size: 12px; font-weight: 600; }
+.setup-language-tags small { color: #68796a; font-size: 10px; font-weight: 400; }
+.setup-language-tags > .is-unmapped { background: #f0f2ec; border-color: #e0e5dc; color: #667064; }
+.setup-checker-page .requirement-row { grid-template-columns: minmax(150px, .8fr) minmax(190px, 1.2fr) auto; gap: 14px; padding: 13px 15px; }
+.requirement-tool { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.requirement-tool .requirement-version { padding: 3px 7px; border-radius: 5px; background: #edf1e9; }
+.setup-checker-page .requirement-row p { margin: 0; }
+.requirement-download { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; color: #315d3e; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.requirement-download:hover { text-decoration: underline; }
+.setup-download-actions .setup-config-download { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1px solid #9db99d; border-radius: 7px; background: transparent; color: #315d3e; font: 600 12px 'Google Sans', sans-serif; cursor: pointer; }
+.setup-download-actions .setup-config-download:disabled { opacity: .5; cursor: not-allowed; }
+.theme-dark .setup-repository-section { background: #19231b; border-color: #344438; }
+.theme-dark .setup-repository-section > label { color: #b7d6b8; }
+.theme-dark .setup-repository-input-wrap { background: #111a14; border-color: #465b49; }
+.theme-dark .setup-repository-input-wrap input { color: #edf4ed; }
+.theme-dark .setup-repository-input-wrap input::placeholder,
+.theme-dark .setup-repository-form > p { color: #aebcaf; }
+.theme-dark .setup-language-tags > span { background: #29412c; border-color: #3d6041; color: #b8e6b2; }
+.theme-dark .setup-language-tags small { color: #b4c2b5; }
+.theme-dark .setup-language-tags > .is-unmapped { background: #263229; border-color: #3a4b3d; color: #d0dbd0; }
+.theme-dark .requirement-tool .requirement-version { background: #26352a; }
+.theme-dark .requirement-download,
+.theme-dark .setup-download-actions .setup-config-download { color: #a8dda5; }
+@media (max-width: 680px) {
+  .setup-repository-section { padding: 17px; }
+  .setup-repository-input-wrap { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 7px; padding: 7px 10px; }
+  .setup-repository-input-wrap > svg { grid-column: 1; margin-left: 0; }
+  .setup-repository-input-wrap input { grid-column: 2; grid-row: 1; width: 100%; height: 48px; }
+  .setup-repository-input-wrap button { grid-column: 2; grid-row: 2; justify-self: end; width: auto; min-height: 44px; margin: 0 0 5px; padding-inline: 14px; font-size: 12px; }
+  .setup-checker-page .requirement-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .requirement-download { justify-content: flex-start; }
+}

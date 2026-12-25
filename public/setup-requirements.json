@@ -1,0 +1,33 @@
+{
+  "title": "RepoCompass setup requirements",
+  "note": "These are starter baselines. The repository README and version files take priority when they specify different versions.",
+  "common_tool": {
+    "name": "Git",
+    "command": "git",
+    "minimum_version": "2.30.0",
+    "download_url": "https://git-scm.com/downloads",
+    "fix": "Install or update Git, then open a new terminal."
+  },
+  "language_tools": [
+    { "languages": ["JavaScript", "TypeScript"], "tool": { "name": "Node.js", "command": "node", "minimum_version": "22.12.0", "download_url": "https://nodejs.org/en/download", "fix": "Install Node.js 22.12 or newer, then open a new terminal." } },
+    { "languages": ["Python"], "tool": { "name": "Python", "command": "python-runtime", "minimum_version": "3.11.0", "download_url": "https://www.python.org/downloads/", "fix": "Install Python 3.11 or newer. On Windows, enable the Python launcher or add Python to PATH." } },
+    { "languages": ["Go"], "tool": { "name": "Go", "command": "go", "minimum_version": "1.23.0", "download_url": "https://go.dev/dl/", "fix": "Install Go from the official downloads page, then open a new terminal." } },
+    { "languages": ["Rust"], "tool": { "name": "Rust", "command": "rustc", "minimum_version": "1.85.0", "download_url": "https://rust-lang.org/install/", "fix": "Install Rust with the official rustup installer, then open a new terminal." } },
+    { "languages": ["Java"], "tool": { "name": "Java JDK", "command": "java", "minimum_version": "21.0.0", "download_url": "https://www.oracle.com/java/technologies/downloads/", "fix": "Install a JDK, then open a new terminal. Check the repository for its required JDK version." } },
+    { "languages": ["C", "C++", "Objective-C", "Objective-C++"], "tool": { "name": "Clang", "command": "clang++", "minimum_version": "18.0.0", "download_url": "https://releases.llvm.org/download.html", "fix": "Install LLVM/Clang for your operating system, then open a new terminal." } },
+    { "languages": ["Ruby"], "tool": { "name": "Ruby", "command": "ruby", "minimum_version": "3.3.0", "download_url": "https://www.ruby-lang.org/en/downloads/", "fix": "Install Ruby using the official platform instructions, then open a new terminal." } },
+    { "languages": ["PHP"], "tool": { "name": "PHP", "command": "php", "minimum_version": "8.2.0", "download_url": "https://www.php.net/downloads.php", "fix": "Install PHP for your operating system, then open a new terminal." } },
+    { "languages": ["C#"], "tool": { "name": ".NET SDK", "command": "dotnet", "minimum_version": "8.0.0", "download_url": "https://dotnet.microsoft.com/download", "fix": "Install the .NET SDK, then open a new terminal." } },
+    { "languages": ["Swift"], "tool": { "name": "Swift", "command": "swift", "minimum_version": "6.0.0", "download_url": "https://www.swift.org/install/", "fix": "Install Swift using the official instructions for your operating system." } },
+    { "languages": ["Kotlin"], "tool": { "name": "Kotlin compiler", "command": "kotlinc", "minimum_version": "2.0.0", "download_url": "https://kotlinlang.org/docs/command-line.html", "fix": "Install the Kotlin compiler or the toolchain required by the repository." } },
+    { "languages": ["Dart"], "tool": { "name": "Dart SDK", "command": "dart", "minimum_version": "3.0.0", "download_url": "https://dart.dev/get-dart", "fix": "Install the Dart SDK for your operating system, then open a new terminal." } },
+    { "languages": ["R"], "tool": { "name": "R", "command": "R", "minimum_version": "4.3.0", "download_url": "https://cran.r-project.org/", "fix": "Install R from CRAN, then open a new terminal." } },
+    { "languages": ["Elixir"], "tool": { "name": "Elixir", "command": "elixir", "minimum_version": "1.17.0", "download_url": "https://elixir-lang.org/install.html", "fix": "Install Elixir and Erlang/OTP using the official instructions." } },
+    { "languages": ["Erlang"], "tool": { "name": "Erlang/OTP", "command": "erl", "minimum_version": "26.0.0", "download_url": "https://www.erlang.org/downloads", "fix": "Install Erlang/OTP for your operating system, then open a new terminal." } },
+    { "languages": ["Scala"], "tool": { "name": "Scala compiler", "command": "scalac", "minimum_version": "3.3.0", "download_url": "https://www.scala-lang.org/download/", "fix": "Install Scala and its compiler using the official instructions or the repository's pinned toolchain." } },
+    { "languages": ["Haskell"], "tool": { "name": "GHC", "command": "ghc", "minimum_version": "9.6.0", "download_url": "https://www.haskell.org/ghcup/", "fix": "Install GHC with GHCup, then open a new terminal." } },
+    { "languages": ["Clojure"], "tool": { "name": "Clojure CLI", "command": "clojure", "minimum_version": "1.11.0", "download_url": "https://clojure.org/guides/install_clojure", "fix": "Install the Clojure CLI using the official platform instructions." } },
+    { "languages": ["Perl"], "tool": { "name": "Perl", "command": "perl", "minimum_version": "5.36.0", "download_url": "https://www.perl.org/get.html", "fix": "Install Perl for your operating system, then open a new terminal." } },
+    { "languages": ["Lua"], "tool": { "name": "Lua", "command": "lua", "minimum_version": "5.4.0", "download_url": "https://www.lua.org/download.html", "fix": "Install Lua from the official downloads page, then open a new terminal." } }
+  ]
+}

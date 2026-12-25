@@ -1,0 +1,111 @@
+.app.theme-dark {
+  color-scheme: dark;
+  color: #e7ece7;
+  background: #111612;
+  --ink: #e7ece7;
+  --green: #9bd39b;
+  --dark-green: #203b2e;
+  --muted: #aab6ab;
+  --paper: #111612;
+  --line: #344438;
+}
+
+.app.theme-dark .topbar { background: transparent; border-color: transparent; }
+.app.theme-dark:has(.home-page) .topbar { background: transparent; border-color: transparent; }
+.app.theme-dark:has(.issue-finder-page, .repo-explainer-page, .setup-checker-page) .topbar {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+}
+.app.theme-dark .footer { border-color: #2d392f; }
+.app.theme-dark :is(.brand, .tool-page h1, .hero h1, .section-heading h2, .closing h2, .tool-title-row h3) { color: #edf4ed; }
+.app.theme-dark :is(.brand-light, .nav-link, .footer > span, .tool-copy p, .hero-description, .section-heading > p, .closing p) { color: #b4c2b5; }
+.app.theme-dark .nav-link:hover,
+.app.theme-dark .nav-link[aria-current='page'] { color: #a5dda2; }
+.app.theme-dark .eyebrow { color: #a2cba2; }
+.app.theme-dark .home-particle-background {
+  background: radial-gradient(ellipse at 68% 18%, rgba(66, 126, 77, .2), transparent 42%),
+    linear-gradient(180deg, #111a13 0%, #151b16 58%, #111612 100%);
+}
+.app.theme-dark :is(.hero-guide, .tool-card, .closing-inner, .coming-card, .tool-sidebar, .sidebar-note) {
+  color: #e7ece7;
+  background-color: #19231b;
+  border-color: #344438;
+}
+.app.theme-dark .sidebar-note { background: #202c22; }
+.app.theme-dark :is(.hero-note, .tool-card-foot) { border-color: #344438; color: #aebcaf; }
+.app.theme-dark .hero-note b,
+.app.theme-dark .tool-card-foot > span:first-child { color: #c1d1c2; }
+.app.theme-dark .tool-number,
+.app.theme-dark .tool-arrow,
+.app.theme-dark .card-continue { color: #a8c3a8; }
+.app.theme-dark .closing-orbit { color: #b7dfb4; border-color: #526b54; }
+.app.theme-dark :is(.button-primary, .button-dark) { background: #477b52; color: #f5fff4; }
+.app.theme-dark :is(.button-primary, .button-dark):hover { background: #568f60; }
+.app.theme-dark .button-quiet { color: #c2d0c3; }
+
+.app.theme-dark :is(
+  .repo-search-panel, .repo-search-form, .finder-controls, .issue-card, .finder-empty,
+  .finder-loading, .finder-sidebar, .finder-sidebar-note, .repo-scope-banner,
+  .explained-repo-header, .repo-url-form, .repo-facts, .repo-facts > div,
+  .start-here-card, .reading-route, .reading-route-steps a, .explainer-section,
+  .explainer-empty, .explainer-caveat, .explainer-sidebar-tip, .setup-download-card,
+  .requirements-list, .requirement-row, .setup-steps, .setup-steps li,
+  .setup-safety-note, .setup-sidebar-box, .setup-config-state, .setup-config-error
+) {
+  color: #e7ece7;
+  background-color: #19231b;
+  border-color: #344438;
+}
+.app.theme-dark :is(.repo-search-panel, .setup-download-card, .explainer-section, .explainer-empty) { box-shadow: 0 10px 30px #00000020; }
+.app.theme-dark .repo-search-panel { background-image: linear-gradient(135deg, #1b281e, #18221a); }
+.app.theme-dark .finder-controls { background: #18231a; }
+.app.theme-dark :is(.issue-card:hover, .reading-route-steps a:hover) { background-color: #243329; border-color: #55745a; }
+.app.theme-dark :is(.repo-search-input-wrap, .repo-url-input-wrap, .language-filter select) {
+  color: #edf4ed;
+  background: #111a14;
+  border-color: #465b49;
+}
+.app.theme-dark :is(.repo-search-input-wrap input, .repo-url-input-wrap input) { color: #edf4ed; }
+.app.theme-dark :is(.repo-search-input-wrap input, .repo-url-input-wrap input)::placeholder { color: #9eae9f; }
+.app.theme-dark .setup-checker-page .setup-repository-input-wrap:focus-within {
+  border-color: #78b17b;
+  box-shadow: 0 0 0 4px rgba(93, 133, 93, .3);
+}
+.app.theme-dark :is(.repo-search-help, .repo-search-privacy, .finder-count, .updated-time, .language-filter > span, .finder-loading p, .finder-loading small, .issue-repo, .issue-number, .issue-age, .issue-language, .finder-empty p, .finder-footnote, .finder-sidebar-note p, .repo-coverage > div, .repo-coverage small, .repo-coverage > span) { color: #b9c8ba; }
+.app.theme-dark :is(.issue-title, .repo-scope-banner b) { color: #edf4ed; }
+.app.theme-dark .issue-label { color: #c5d2c5; background: #263229; border-color: #3a4b3d; }
+.app.theme-dark .issue-label.beginner-label { color: #b8e6b2; background: #29412c; border-color: #3d6041; }
+.app.theme-dark .repo-search-privacy { background: #223126; }
+.app.theme-dark .repo-scope-icon { color: #b8e6b2; background: #2b3e2d; }
+.app.theme-dark :is(.repo-scope-banner a, .repo-scope-banner button, .repo-search-help button, .issue-open-link, .readme-link, .explained-repo-name a, .start-here-card > a, .setup-config-download, .finder-next) { color: #a8dda5; }
+.app.theme-dark .refresh-button { color: #b9e4b6; border-color: #465b49; }
+
+.app.theme-dark :is(.repo-explainer-page, .setup-checker-page, .issue-finder-page) { color: #e7ece7; }
+.app.theme-dark :is(.page-intro, .explained-repo-title > p, .repo-facts span, .reading-route-heading p, .reading-route-steps small, .readme-summary, .readme-missing, .structure-intro, .tree-guess, .tree-kind, .explainer-caveat, .explainer-empty > p, .setup-download-card > p, .setup-config-note, .requirement-row p, .setup-steps p, .setup-safety-note p, .setup-command span, .download-pair-note) { color: #b9c8ba; }
+.app.theme-dark :is(.explained-repo-name h2, .repo-facts b, .reading-route-heading h2, .reading-route-steps b, .explainer-section-heading h2, .tree-row > a, .explainer-empty h2, .setup-download-top h2, .setup-section-heading h2, .requirement-name, .setup-steps b) { color: #edf4ed; }
+.app.theme-dark .repo-facts { background: #26362a; }
+.app.theme-dark .repo-tree { border-color: #344438; }
+.app.theme-dark .tree-row { color: #dbe6dc; background: #18221a; border-color: #2f4032; }
+.app.theme-dark .tree-row:nth-child(even) { background: #1c281e; }
+.app.theme-dark .tree-root { color: #dbe6dc; background: #202c22; border-color: #3a4b3d; }
+.app.theme-dark .tree-beginner-tag { color: #b8e6b2; border-color: #537a54; }
+.app.theme-dark .setup-steps code,
+.app.theme-dark .config-chip { color: #c9dcc8; background: #26352a; border-color: #3b4d3d; }
+.app.theme-dark .requirement-version { color: #b8d4b8; }
+.app.theme-dark .setup-config-error { background: #382923; border-color: #674a3c; color: #f0c6ae; }
+.app.theme-dark :is(button, a, input, select):focus-visible { outline-color: #a7dda4; }
+
+/* Keep both animated canvases above the page background and below the content. */
+.tool-page-plasma-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(36, 135, 75, .08), transparent 58%);
+}
+.app.theme-dark .tool-page-plasma-background { background: radial-gradient(ellipse at 50% 0%, rgba(36, 135, 75, .16), transparent 58%); }
+.tool-page-plasma-background .plasma-container { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tool-page-plasma-background ~ :is(header, main, footer) { position: relative; z-index: 1; }
+.home-particle-background { z-index: 0; pointer-events: none; }
